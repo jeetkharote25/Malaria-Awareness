@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malaria - Prevention</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .btn-3d {background: linear-gradient(145deg, #2563eb, #1d4ed8);color: white;padding: 0.6rem 1.2rem;border-radius: 1rem;font-weight: 600;box-shadow: 4px 6px 15px rgba(0,0,0,0.3);transition: transform 0.25s, box-shadow 0.25s;}
+    .btn-3d:hover {transform: translateY(-4px) scale(1.05);box-shadow: 8px 12px 25px rgba(0,0,0,0.4);}
+    body {opacity: 0;transition: opacity 0.6s ease;background: linear-gradient(to right bottom, #1e3a8a, #4338ca, #0ea5e9);min-height: 100vh;}
+    body.fade-in {opacity: 1;} body.fade-out {opacity: 0;}
+    .glass {background: rgba(255, 255, 255, 0.15);border-radius: 1.5rem;padding: 2rem;backdrop-filter: blur(12px);box-shadow: 0 8px 32px rgba(0,0,0,0.25);}
+  </style>
+</head>
+<body class="text-white">
+
+  <!-- Navbar -->
+  <nav class="p-4 bg-opacity-20 bg-black fixed top-0 left-0 w-full backdrop-blur-md shadow-lg z-50">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">🦟 Malaria</h1>
+      <div class="space-x-3">
+        <a href="index.html" class="btn-3d">Home</a>
+        <a href="causes.html" class="btn-3d">Causes</a>
+        <a href="symptoms.html" class="btn-3d">Symptoms</a>
+        <a href="prevention.html" class="btn-3d">Prevention</a>
+        <a href="treatment.html" class="btn-3d">Treatment</a>
+        <a href="resources.html" class="btn-3d">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Prevention Content -->
+  <section class="container mx-auto pt-28 p-6 flex justify-center">
+    <div class="glass max-w-3xl">
+      <h2 class="text-4xl font-bold mb-4">Prevention of Malaria</h2>
+      <p class="mb-4 text-lg">Prevention focuses on controlling mosquitoes and protecting people from bites:</p>
+      <ul class="list-disc pl-6 space-y-2 text-lg">
+        <li>Sleeping under insecticide-treated mosquito nets</li>
+        <li>Using mosquito repellents on skin and clothing</li>
+        <li>Indoor spraying with insecticides</li>
+        <li>Wearing long-sleeved clothes, especially at night</li>
+        <li>Eliminating stagnant water where mosquitoes breed</li>
+        <li>Taking preventive medications when traveling to endemic areas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center p-4 mt-10 bg-opacity-20 bg-black backdrop-blur-md shadow-inner text-sm">
+    <p>&copy; 2025 Malaria Awareness Project. All rights reserved.</p>
+  </footer>
+
+  <!-- Transition Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const body = document.body; body.classList.add("fade-in");
+      document.querySelectorAll("a").forEach(link => {
+        if (link.hostname === window.location.hostname) {
+          link.addEventListener("click", e => {e.preventDefault();const href = link.getAttribute("href");body.classList.add("fade-out");setTimeout(() => {window.location.href = href;}, 600);});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
